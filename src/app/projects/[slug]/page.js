@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }) {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-8 sm:px-8">
-      <Link href="/#work" className="link inline-block py-2">Back to all work</Link>
+      <Link href="/projects" className="link inline-block py-2">Back to all projects</Link>
 
       <ViewTransition name={`project-${slug}`} share="morph" default="none">
         <header className="mt-4">

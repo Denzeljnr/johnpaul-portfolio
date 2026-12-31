@@ -9,3 +9,6 @@ export const FEATURED = [
 ];
 
 export const evidenceFor = (slug) => FEATURED.find((f) => f.slug === slug)?.evidence;
+
+export const isFeatured = (slug) => FEATURED.some((f) => f.slug === slug);
+export const isEmployerWork = (project) => Boolean(project.clientScope?.includes("Logibells"));

@@ -7,7 +7,7 @@ export default async function sitemap() {
   const projects = await getAllProjects();
   return [
     { url: SITE_URL },
-    { url: `${SITE_URL}/resume` },
+    ...["/projects", "/about", "/resume", "/contact"].map((path) => ({ url: `${SITE_URL}${path}` })),
     ...projects.map((p) => ({ url: `${SITE_URL}/projects/${p.slug}`, lastModified: p._updatedAt })),
   ];
 }
