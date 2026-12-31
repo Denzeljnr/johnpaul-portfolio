@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { client } from "@/sanity/client";
 
 async function safe(query, params, fallback) {
@@ -11,17 +12,21 @@ async function safe(query, params, fallback) {
 
 export const getAllProjects = () =>
   safe(
-    `*[_type == "project"] | order(order asc){ title, "slug": slug.current, oneLiner, coverImage, tags, featured, order }`,
+    `*[_type == "project" && defined(slug.current)] | order(order asc){
+      title, "slug": slug.current, oneLiner, coverImage, tags, primaryOutcome, clientScope,
+      links, loomVideo, "text": pt::text(body), _updatedAt
+    }`,
     {},
     []
   );
 
-export const getProjectBySlug = (slug) =>
-  safe(
+// Errors are not caught here: a failed request must not look like a missing project.
+export const getProjectBySlug = cache((slug) =>
+  client.fetch(
     `*[_type == "project" && slug.current == $slug][0]{ ..., "videoFileUrl": videoFile.asset->url }`,
-    { slug },
-    null
-  );
+    { slug }
+  )
+);
 
 export const getSiteSettings = () =>
   safe(

@@ -1,31 +1,17 @@
 "use client";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
+// Both labels are rendered and CSS picks one, so nothing flickers on load.
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-
+  const { resolvedTheme, setTheme } = useTheme();
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="w-9 h-9 flex items-center justify-center rounded-full bg-orange-100 dark:bg-neutral-700 overflow-hidden"
-      aria-label="Toggle dark mode"
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="min-h-11 rounded-md border border-line bg-surface px-2 sm:px-3"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 20, opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {theme === "dark" ? "🌙" : "☀️"}
-        </motion.span>
-      </AnimatePresence>
+      <span className="dark:hidden">Dark<span className="sr-only"> theme</span></span>
+      <span className="hidden dark:inline">Light<span className="sr-only"> theme</span></span>
     </button>
   );
 }

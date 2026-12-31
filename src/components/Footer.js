@@ -1,7 +1,10 @@
+import HireStamp from "./HireStamp";
+
 export default function Footer() {
   return (
-    <footer className="text-center text-sm text-gray-500 dark:text-gray-400 py-8">
-      © {new Date().getFullYear()} Johnpaul Nwokocha. All rights reserved.
+    <footer className="wrap flex items-center justify-between gap-4 py-8 text-sm text-muted">
+      <p>© {new Date().getFullYear()} Johnpaul Nwokocha</p>
+      <HireStamp />
     </footer>
   );
 }

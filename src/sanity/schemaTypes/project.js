@@ -1,4 +1,4 @@
-export default {
+const project = {
   name: "project",
   title: "Project",
   type: "document",
@@ -55,3 +55,5 @@ export default {
     { name: "order", title: "Display Order", type: "number" },
   ],
 };
+
+export default project;

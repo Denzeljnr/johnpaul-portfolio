@@ -1,4 +1,4 @@
-export default {
+const siteSettings = {
   name: "siteSettings",
   title: "Site Settings",
   type: "document",
@@ -13,3 +13,5 @@ export default {
     { name: "resumeFile", title: "Resume PDF", type: "file", options: { accept: ".pdf" } },
   ],
 };
+
+export default siteSettings;

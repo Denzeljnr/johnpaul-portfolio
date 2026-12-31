@@ -2,44 +2,112 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root { --background: #f4f2ff; --foreground: #14122b; }
-.dark { --background: #070912; --foreground: #e8eaff; }
+:root {
+  --bg: #e6efee;
+  --surface: #f6fafa;
+  --ink: #102a33;
+  --muted: #45606a;
+  --line: #b9cfd0;
+  --accent: #1f4fae;
+  --on-accent: #f1f6ff;
+  --teal: #0d5b63;
+  --desk: #10434b;
+  --on-desk: #e8f4f3;
+  --mint: #9be0cd;
+  --sky: #bfe0f4;
+  --lime: #d7ec72;
+  --on-tint: #102a33;
+}
+.dark {
+  --bg: #0c2028;
+  --surface: #143039;
+  --ink: #e6f1f1;
+  --muted: #a6c1c6;
+  --line: #2f525c;
+  --accent: #9cc0ff;
+  --on-accent: #0c2028;
+  --teal: #7ed8cb;
+  --desk: #164a52;
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-teal: var(--teal);
+  --color-desk: var(--desk);
+  --color-on-desk: var(--on-desk);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lime: var(--lime);
+  --color-on-tint: var(--on-tint);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .bg-desk :focus-visible { outline-color: var(--mint); }
+  .bg-desk .bg-surface :focus-visible { outline-color: var(--accent); }
+  section[id] { scroll-margin-top: 5rem; }
 }
 
-.gradient-text {
-  background: linear-gradient(100deg, #a78bfa, #22d3ee 50%, #fb923c, #a78bfa);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 6s linear infinite;
-}
-@keyframes shine { to { background-position: 200% center; } }
-
-.glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(14px);
-}
-:root:not(.dark) .glass {
-  background: rgba(255, 255, 255, 0.75);
-  border-color: rgba(20, 18, 43, 0.08);
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold transition-colors;
 }
 
-.marquee { animation: marquee 35s linear infinite; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@layer components {
+  .btn-primary { @apply btn bg-accent text-on-accent hover:opacity-90; }
+  .btn-quiet { @apply btn border border-line bg-surface text-ink hover:border-accent; }
+  .link { @apply font-semibold text-accent underline underline-offset-4; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}
 
-.flow { stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -14; } }
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-code: var(--ink);
+}
+
+/* Flip cards: both faces share one grid cell, so the card fits the taller face. */
+.flip { perspective: 1400px; }
+.flip-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.flip[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
+
+/* The rubber stamp */
+.stamp { border: 3px double currentColor; border-radius: 0.4rem; padding: 0.15em 0.6em; font-family: var(--font-display); font-weight: 700; transform: rotate(-7deg); }
+
+/* Page transitions */
+::view-transition-old(.page) { animation: 0.18s ease both page-out; }
+::view-transition-new(.page) { animation: 0.35s ease 0.1s both page-in; }
+::view-transition-group(.morph) { animation-duration: 0.45s; }
+::view-transition-group(site-nav) { z-index: 50; animation: none; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; transform: none !important; transform-style: flat; }
+  .flip-face { backface-visibility: visible; transform: none; }
+  .flip[data-flipped="false"] .flip-back,
+  .flip[data-flipped="true"] .flip-front { visibility: hidden; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes stamp-in { from { opacity: 0; transform: scale(2.6) rotate(-7deg); } }

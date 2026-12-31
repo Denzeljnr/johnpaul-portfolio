@@ -2,17 +2,21 @@
 import { useState } from "react";
 
 export default function CopyEmailButton({ email, className }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("Copy email address");
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("Email copied");
+    } catch {
+      setStatus("Copy failed, select the address below");
+    }
+    setTimeout(() => setStatus("Copy email address"), 2500);
   };
 
   return (
-    <button onClick={handleCopy} className={className}>
-      {copied ? "Copied!" : "Copy Email"}
+    <button type="button" onClick={handleCopy} className={className}>
+      <span aria-live="polite">{status}</span>
     </button>
   );
 }

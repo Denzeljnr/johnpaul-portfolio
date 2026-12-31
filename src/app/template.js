@@ -1,14 +1,9 @@
-"use client";
-import { motion } from "framer-motion";
+import { ViewTransition } from "react";
 
 export default function Template({ children }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
-    >
-      {children}
-    </motion.div>
+    <ViewTransition enter="page" exit="page" default="none">
+      <div>{children}</div>
+    </ViewTransition>
   );
 }

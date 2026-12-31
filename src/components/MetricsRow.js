@@ -1,17 +1,12 @@
-"use client";
-import AnimatedCounter from "./AnimatedCounter";
-
 export default function MetricsRow({ metrics }) {
   return (
-    <div className="grid md:grid-cols-3 gap-4 mb-2">
+    <dl className="grid gap-4 sm:grid-cols-2">
       {metrics.map((m, i) => (
-        <div key={i} className="glass rounded-xl p-5 shadow-sm text-center">
-          <p className="text-3xl font-bold text-cyan-600 dark:text-cyan-300 font-display">
-            {m.isNumber ? <AnimatedCounter value={m.value} /> : m.value}
-          </p>
-          <p className="text-sm text-gray-500 mt-1">{m.label}</p>
+        <div key={m._key || i} className="flex flex-col-reverse rounded-xl bg-desk p-5 text-on-desk">
+          <dt className="mt-1 text-sm">{m.label}</dt>
+          <dd className="font-display text-2xl font-bold">{m.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
